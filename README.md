@@ -18,18 +18,19 @@ Classes
                 weponsmith
                 Armorer
             
-        player// if short on time only make brawler or knight
-            Mage
-                fire
-                ice
-                cleric
-            Soldier
-                paliden
-                knight
-                brawler
-            Ranger
-                sniper
-                vollyer
+        player
+            //implement classes later
+            //Mage
+                //fire
+                //ice
+                //cleric
+            //Soldier
+                //paliden
+            //knight
+                //brawler
+            //Ranger
+                //sniper
+                //vollyer
 
             
         enimey
