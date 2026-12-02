@@ -18,7 +18,8 @@ Classes
                 weponsmith
                 Armorer
             
-        player
+        player**
+        //add stats not items
             //implement classes later
             //Mage
                 //fire
@@ -35,7 +36,7 @@ Classes
             
         enimey
             Thife
-            Slime
+            Slime**
             skeliton
             zombi
             ectra
