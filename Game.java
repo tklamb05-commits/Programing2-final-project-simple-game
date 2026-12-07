@@ -4,34 +4,187 @@ class Game{
     public static void main(){
         System.out.println("Welcom to 'insert game name' ");
         Scanner s1=new Scanner(System.in);
-        System.out.print("How many round would you like to play (max 5):");
-        int rounds=0;
+        System.out.println("What is your Name");
+        String name=s1.nextLine();
+        System.out.println("What is your Age");
+        int age=s1.nextInt();
+        Player you=new Player(name, age);
+        //int rounds=0;
         short path=0;
         String ans;
-        rounds= s1.nextInt();
-        while(rounds<6 && rounds>0){
-            System.out.println("Rounds must be an Integer between 1 and 5");
-            System.out.print("How many round would you like to play:");
-            rounds= s1.nextInt();
-        }
+        
         // story telling start
         System.out.println("You are walking down a dirt path through the forest on a brisk fall day");
         System.out.println("You carry your trusty sword with you as you walk through");    
         System.out.println("you come to a fork in path do you go left to the forest or right to the mountains");
-        ans=s1.nextLine();
-        ans.toUpperCase();
+        ans=s1.nextLine();ans=s1.nextLine();
+        ans=ans.toUpperCase();
         while(!ans.equals("LEFT")&&!ans.equals("RIGHT")&&!ans.equals("L")&&!ans.equals("R")){
-            System.out.println("Invalid input pleas enter left or right");
+            System.out.println("Invalid input please enter left or right");
             ans=s1.nextLine();
             ans.toUpperCase();
         }
         if(ans.equals("LEFT")||ans.equals("L"))path=1;
         if (path==1){
-            
+            //set background to green/ forest background
+        }
+        else{
+            //set background to grey/ mountonous background
         }
         System.out.println("You Walk a ways to stumble upon a group of 3 goblins");
         System.out.println("oddly they charge at you in a single file line");
         //story telling end
+        goblin g1=new goblin();
+        goblin g2=new goblin();
+        goblin g3=new goblin();
+
+        while (g1.hp>0){
+            System.out.println("What would you like to do");
+            System.out.println("1: Attack");
+            System.out.println("2: Heal");
+            System.out.println("3: focuse");
+            ans=s1.nextLine();
+            while(!ans.equals("1")&&!ans.equals("2")&&!ans.equals("3")){
+                System.out.println("Invalid input please enter 1,2,or 3");
+                ans=s1.nextLine();
+            }
+            if (ans.equals("1")){
+                g1.takeDammage(you.Attack());
+                System.out.print("goblin's HP is now");
+                System.out.println(g1.hp);
+            }
+            if (ans.equals("2")){
+                you.Heal();
+                System.out.print("your HP is now");
+                System.out.println(you.HP);
+
+            }
+            if (ans.equals("3")){
+                you.damageBase+=1;
+                you.healBase+=1;
+                System.out.println("you feal stronger");
+            }  
+            if(g1.hp>0){
+                int rng=(int)(Math.random()*3);
+                if(rng!=1){
+                    System.out.println("the goblin snarls");
+                }
+                if(rng==1){
+                    System.out.println("the goblin attacks");
+                    you.takeDammage(g1.Attack());
+                    
+                    System.out.print("your HP is now");
+                    System.out.println(you.HP);
+                    if (you.HP<=0){
+                        System.out.println("You have died!");
+                        s1.close();
+                        return;
+                    }
+                }
+            }
+        }
+        System.out.println("goblin 1 died");
+        
+        System.out.println("goblin 2 aproches");
+        
+        while (g2.hp>0){
+            System.out.println("What would you like to do");
+            System.out.println("1: Attack");
+            System.out.println("2: Heal");
+            System.out.println("3: focuse");
+            ans=s1.nextLine();
+            while(!ans.equals("1")&&!ans.equals("2")&&!ans.equals("3")){
+                System.out.println("Invalid input please enter 1,2,or 3");
+                ans=s1.nextLine();
+            }
+            if (ans.equals("1")){
+                g2.takeDammage(you.Attack());
+                System.out.print("goblin's HP is now");
+                System.out.println(g2.hp);
+            }
+            if (ans.equals("2")){
+                you.Heal();
+                System.out.print("your HP is now");
+                System.out.println(you.HP);
+
+            }
+            if (ans.equals("3")){
+                you.damageBase+=1;
+                you.healBase+=1;
+                System.out.println("you feal stronger");
+            }  
+            if(g2.hp>0){
+                int rng=(int)(Math.random()*2);
+                if(rng!=1){
+                    System.out.println("the goblin snarls");
+                }
+                if(rng==1){
+                    System.out.println("the goblin attacks");
+                    you.takeDammage(g1.Attack());
+                    System.out.print("your HP is now");
+                    System.out.println(you.HP);
+                    if (you.HP<=0){
+                        System.out.println("You have died!");
+                        s1.close();
+                        return;
+                    }
+                }
+            }
+            
+        }
+        System.out.println("goblin 2 died");
+        
+        System.out.println("goblin 3 aproches");
+        while (g3.hp>0){
+            System.out.println("What would you like to do");
+            System.out.println("1: Attack");
+            System.out.println("2: Heal");
+            System.out.println("3: focuse");
+            ans=s1.nextLine();
+            while(!ans.equals("1")&&!ans.equals("2")&&!ans.equals("3")){
+                System.out.println("Invalid input please enter 1,2,or 3");
+                ans=s1.nextLine();
+            }
+            if (ans.equals("1")){
+                g3.takeDammage(you.Attack());
+                System.out.print("goblin's HP is now");
+                System.out.println(g3.hp);
+            }
+            if (ans.equals("2")){
+                you.Heal();
+                System.out.print("your HP is now");
+                System.out.println(you.HP);
+
+            }
+            if (ans.equals("3")){
+                you.damageBase+=1;
+                you.healBase+=1;
+                System.out.println("you feal stronger");
+            }  
+            if(g3.hp>0){
+                int rng=(int)(Math.random()*2);
+                if(rng!=1){
+                    System.out.println("the goblin snarls");
+                }
+                if(rng==1){
+                    System.out.println("the goblin attacks");
+                    you.takeDammage(g1.Attack());
+                    System.out.print("your HP is now");
+                    System.out.println(you.HP);
+                    if (you.HP<=0){
+                        System.out.println("You have died!");
+                        s1.close();
+                        return;
+                    }
+                }
+            }
+            
+        }
+        System.out.println("goblin 3 died");
+        
+        System.out.println("You Have Claimed Victory!");
+        s1.close();
+        return;
 
 
 

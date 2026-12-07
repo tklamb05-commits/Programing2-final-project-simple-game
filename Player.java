@@ -3,9 +3,9 @@ public class Player {
     int HP=100;
     int MaxHP=100;
     int healBase=5;
-    int defense=5;
-    private String name;
-    private int age;
+    int defense=2;
+    String name;
+    int age;
 
     Player(String Name, int Age){
         age=Age;
@@ -13,8 +13,9 @@ public class Player {
     }
 
     void takeDammage(int hert){
+        System.out.println("you were attacked for "+hert+" dammage");
         if(hert<0){
-            healAlt(hert*-1);
+            HealAlt(hert*-1);
         }
         hert-=defense;
         if(hert>0){
@@ -23,17 +24,17 @@ public class Player {
         return;
     }
 
-    void heal(){
+    void Heal(){
         HP+=healBase;
         if(HP>MaxHP)HP=MaxHP;
     }
-    void healAlt(int hpAdd){
+    private void HealAlt(int hpAdd){
         HP+=hpAdd;
         if(HP>MaxHP)HP=MaxHP;
     }
     int Attack(){
-        return damageBase*(int)Math.random();
+        return (int)(damageBase*(Math.random()/2+0.8));
     }
-    
+
 }
 
