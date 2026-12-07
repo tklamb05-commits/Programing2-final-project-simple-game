@@ -19,6 +19,7 @@ class Game{
         System.out.println("you come to a fork in path do you go left to the forest or right to the mountains");
         ans=s1.nextLine();ans=s1.nextLine();
         ans=ans.toUpperCase();
+        //System.out.println(ans);
         while(!ans.equals("LEFT")&&!ans.equals("RIGHT")&&!ans.equals("L")&&!ans.equals("R")){
             System.out.println("Invalid input please enter left or right");
             ans=s1.nextLine();
@@ -66,10 +67,10 @@ class Game{
             }  
             if(g1.hp>0){
                 int rng=(int)(Math.random()*3);
-                if(rng!=1){
+                if(rng==1){
                     System.out.println("the goblin snarls");
                 }
-                if(rng==1){
+                if(rng!=1){
                     System.out.println("the goblin attacks");
                     you.takeDammage(g1.Attack());
                     
