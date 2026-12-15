@@ -11,7 +11,7 @@ class Game{
         System.out.println("What is your Name");
         String name=s1.nextLine();
         System.out.println("What is your Age");
-        int age=s1.nextInt();
+        String age=s1.nextLine();
         Player you=new Player(name, age);
         //int rounds=0;
         short path=0;
