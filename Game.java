@@ -126,13 +126,13 @@ class Game{
 
         if (path==1){
             //set background to green/ forest background
-            StdDraw.setCanvasSize(1000, 1000);
+           
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.65, 0.5, "goblin.png");
+            StdDraw.picture(0.68, 0.5, "goblin.png");
         }
         else{
             //set background to grey/ mountonous background
-            StdDraw.setCanvasSize(1000, 1000);
+           
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
             StdDraw.picture(0.6, 0.5, "goblin.png");
         }
@@ -189,6 +189,19 @@ class Game{
         }
         System.out.println("goblin 2 died");
         
+         System.out.println("You Walk a ways farther just to stumble upon yet another goblin");
+        System.out.println("It charges at you with with some hesitation");
+
+        if (path==1){
+            //set background to green/ forest background
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.62, 0.5, "goblin.png");
+        }
+        else{
+            //set background to grey/ mountonous background
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "goblin.png");
+        }
         System.out.println("goblin 3 aproches");
         
             you.display();
