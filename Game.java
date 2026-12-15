@@ -63,9 +63,9 @@ class Game{
         }
         else{
             //set background to grey/ mountonous background
-            StdDraw.setCanvasSize(1000, 1000);
+            StdDraw.setCanvasSize(800, 600);
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.25, 0.25, "goblin.png");
+            StdDraw.picture(0.20, 0.33, "goblin.png");
         }
         goblin g2=new goblin();
         goblin g3=new goblin();
@@ -134,7 +134,7 @@ class Game{
             //set background to grey/ mountonous background
            
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.3, 0.25, "goblin.png");
+            StdDraw.picture(0.3, 0.33, "goblin.png");
         }
         System.out.println("goblin 2 aproches");
         
@@ -195,12 +195,12 @@ class Game{
         if (path==1){
             //set background to green/ forest background
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.2, 0.25, "goblin.png");
+            StdDraw.picture(0.5, 0.5, "goblin.png");
         }
         else{
             //set background to grey/ mountonous background
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "goblin.png");
+            StdDraw.picture(0.25, 0.33, "goblin.png");
         }
         System.out.println("goblin 3 aproches");
         
@@ -260,13 +260,13 @@ class Game{
             System.out.println("You have have made it through the forest and onto the mountains");
             //set background to green/ forest background
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "slime.png");
+            StdDraw.picture(0.25, 0.25, "slime.png");
         }
         else{
             System.out.println("You have have made it over the mountains and into the forest");
             //set background to grey/ mountonous background
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.62, 0.5, "slime.png");
+            StdDraw.picture(0.5, 0.25, "slime.png");
         }
 
         Slime S1=new Slime();
@@ -275,11 +275,11 @@ class Game{
         
         if (path==1){
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "slime.png");
+            StdDraw.picture(0.3, 0.3, "slime.png");
         }
         else{
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.62, 0.5, "slime.png");
+            StdDraw.picture(0.62, 0.26, "slime.png");
         }
         System.out.println("You Walk a ways farther just to stumble upon a slime");
         System.out.println("It charges at you with with no hesitation");
@@ -336,11 +336,11 @@ class Game{
         
         if (path==1){
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "slime.png");
+            StdDraw.picture(0.2, 0.2, "slime.png");
         }
         else{
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.62, 0.5, "slime.png");
+            StdDraw.picture(0.62, 0.25, "slime.png");
         }
         System.out.println("You Walk a ways farther just to stumble upon another slime");
         System.out.println("It charges at you with with no hesitation");
@@ -394,6 +394,14 @@ class Game{
                 s1.close();
                 return;
             }   
+        if (path==1){
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.3, 0.3, "slime.png");
+        }
+        else{
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.5, 0.25, "slime.png");
+        }
         System.out.println("You Walk a ways farther just to stumble upon yet another slime");
         System.out.println("It charges at you with with no hesitation");
         
@@ -453,11 +461,9 @@ class Game{
 
         if (path==1){
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "slime.png");
         }
         else{
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.62, 0.5, "slime.png");
         }
         System.out.println("You Have Claimed Victory! and finished your quest by returning home.");
         s1.close();
