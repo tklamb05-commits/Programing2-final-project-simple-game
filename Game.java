@@ -65,7 +65,7 @@ class Game{
             //set background to grey/ mountonous background
             StdDraw.setCanvasSize(1000, 1000);
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "goblin.png");
+            StdDraw.picture(0.25, 0.25, "goblin.png");
         }
         goblin g2=new goblin();
         goblin g3=new goblin();
@@ -134,7 +134,7 @@ class Game{
             //set background to grey/ mountonous background
            
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "goblin.png");
+            StdDraw.picture(0.3, 0.25, "goblin.png");
         }
         System.out.println("goblin 2 aproches");
         
@@ -195,7 +195,7 @@ class Game{
         if (path==1){
             //set background to green/ forest background
             StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.62, 0.5, "goblin.png");
+            StdDraw.picture(0.2, 0.25, "goblin.png");
         }
         else{
             //set background to grey/ mountonous background
@@ -272,6 +272,15 @@ class Game{
         Slime S1=new Slime();
         Slime S2=new Slime();
         Slime S3=new Slime();
+        
+        if (path==1){
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "slime.png");
+        }
+        else{
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.62, 0.5, "slime.png");
+        }
         System.out.println("You Walk a ways farther just to stumble upon a slime");
         System.out.println("It charges at you with with no hesitation");
         while (S1.hp>0){
@@ -323,6 +332,15 @@ class Game{
                 s1.close();
                 return;
             }
+        }
+        
+        if (path==1){
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "slime.png");
+        }
+        else{
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.62, 0.5, "slime.png");
         }
         System.out.println("You Walk a ways farther just to stumble upon another slime");
         System.out.println("It charges at you with with no hesitation");
@@ -378,6 +396,7 @@ class Game{
             }   
         System.out.println("You Walk a ways farther just to stumble upon yet another slime");
         System.out.println("It charges at you with with no hesitation");
+        
         while (S3.hp>0){
             System.out.println("What would you like to do");
             System.out.println("1: Attack");
@@ -431,17 +450,7 @@ class Game{
             you.display();
             S3.display();
         }
-        if (path==1){
-            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
-            StdDraw.picture(0.6, 0.5, "slime.png");
-        }
-        else{
-            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
-            StdDraw.picture(0.62, 0.5, "slime.png");
-        }
 
-        System.out.println("You Walk a ways farther just to stumble upon hopfuly a final slime");
-        System.out.println("It charges at you with with no hesitation");
         if (path==1){
             StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
             StdDraw.picture(0.6, 0.5, "slime.png");
