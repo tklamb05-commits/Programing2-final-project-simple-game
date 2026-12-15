@@ -1,15 +1,34 @@
+//import java.awt.Color;
+//import edu.textbook.StdDraw;
 public class Player {
     int damageBase=10;
     int HP=100;
     int MaxHP=100;
     int healBase=5;
     int defense=2;
+    int heal_buff=0;
+    int strngth_buff=0;
     String name;
     int age;
+    int level;
+    int exp;
 
     Player(String Name, int Age){
         age=Age;
         name=Name;
+    }
+    void buff(){
+        heal_buff+=1;
+        strngth_buff+=1;
+    }
+    void Armor(int def){
+        defense+=def;
+    }
+    void Sword(int damage){
+        damageBase+=damage;
+    }
+    void Wand(int damage){
+        damageBase+=damage;
     }
 
     void takeDammage(int hert){
@@ -25,7 +44,7 @@ public class Player {
     }
 
     void Heal(){
-        HP+=healBase;
+        HP+=healBase+heal_buff;
         if(HP>MaxHP)HP=MaxHP;
     }
     private void HealAlt(int hpAdd){
@@ -34,6 +53,11 @@ public class Player {
     }
     int Attack(){
         return (int)(damageBase*(Math.random()/2+0.8));
+    }
+    void display(){
+        System.out.println(name+", "+age);
+        System.out.println("HP "+HP+"/"+MaxHP);
+        System.out.println("Strength "+damageBase);
     }
 
 }

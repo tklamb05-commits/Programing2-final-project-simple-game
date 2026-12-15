@@ -25,4 +25,9 @@ public class goblin {
     int Attack(){
         return (int)(dammage*(Math.random()/2+0.5));
     }
+    void display(){
+        System.out.println("Goblin");
+        System.out.println("HP "+hp+"/"+MaxHP);
+        System.out.println("Strength "+dammage);
+    }
 }

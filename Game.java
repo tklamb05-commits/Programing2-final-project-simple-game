@@ -1,8 +1,12 @@
 
 import java.util.Scanner;
+import java.awt.Color;
+import edu.textbook.StdDraw;
+
+
 class Game{
     public static void main(){
-        System.out.println("Welcom to 'insert game name' ");
+        System.out.println("Welcome to 'insert game name' ");
         Scanner s1=new Scanner(System.in);
         System.out.println("What is your Name");
         String name=s1.nextLine();
@@ -39,6 +43,8 @@ class Game{
         goblin g2=new goblin();
         goblin g3=new goblin();
 
+         you.display();
+        g1.display();
         while (g1.hp>0){
             System.out.println("What would you like to do");
             System.out.println("1: Attack");
@@ -83,11 +89,15 @@ class Game{
                     }
                 }
             }
+            you.display();
+            g1.display();
         }
         System.out.println("goblin 1 died");
         
         System.out.println("goblin 2 aproches");
         
+            you.display();
+            g2.display();
         while (g2.hp>0){
             System.out.println("What would you like to do");
             System.out.println("1: Attack");
@@ -121,7 +131,7 @@ class Game{
                 }
                 if(rng==1){
                     System.out.println("the goblin attacks");
-                    you.takeDammage(g1.Attack());
+                    you.takeDammage(g2.Attack());
                     System.out.print("your HP is now");
                     System.out.println(you.HP);
                     if (you.HP<=0){
@@ -132,10 +142,15 @@ class Game{
                 }
             }
             
+            you.display();
+            g2.display();
         }
         System.out.println("goblin 2 died");
         
         System.out.println("goblin 3 aproches");
+        
+            you.display();
+            g3.display();
         while (g3.hp>0){
             System.out.println("What would you like to do");
             System.out.println("1: Attack");
@@ -169,9 +184,9 @@ class Game{
                 }
                 if(rng==1){
                     System.out.println("the goblin attacks");
-                    you.takeDammage(g1.Attack());
-                    System.out.print("your HP is now");
-                    System.out.println(you.HP);
+                    you.takeDammage(g3.Attack());
+                    you.display();
+                    g3.display();
                     if (you.HP<=0){
                         System.out.println("You have died!");
                         s1.close();
@@ -180,6 +195,8 @@ class Game{
                 }
             }
             
+            you.display();
+            g3.display();
         }
         System.out.println("goblin 3 died");
         
