@@ -11,7 +11,25 @@ class Game{
         System.out.println("What is your Name");
         String name=s1.nextLine();
         System.out.println("What is your Age");
-        String age=s1.nextLine();
+        String buffer=s1.nextLine();
+        Integer age=-1;
+        boolean valid=false;
+        while(!valid){
+            try{
+                age=Integer.parseInt(buffer);
+                
+            }
+            catch(NumberFormatException e){
+                
+            }
+            if(age<=0){
+                System.out.println("Invalid input please enter a number greater than 0");
+                buffer=s1.nextLine();
+            }
+            else valid=true;
+            
+        }
+        age=Integer.parseInt(buffer);
         Player you=new Player(name, age);
         //int rounds=0;
         short path=0;
@@ -21,25 +39,34 @@ class Game{
         System.out.println("You are walking down a dirt path through the forest on a brisk fall day");
         System.out.println("You carry your trusty sword with you as you walk through");    
         System.out.println("you come to a fork in path do you go left to the forest or right to the mountains");
-        ans=s1.nextLine();ans=s1.nextLine();
+        ans=s1.nextLine();
         ans=ans.toUpperCase();
         //System.out.println(ans);
         while(!ans.equals("LEFT")&&!ans.equals("RIGHT")&&!ans.equals("L")&&!ans.equals("R")){
             System.out.println("Invalid input please enter left or right");
             ans=s1.nextLine();
-            ans.toUpperCase();
+            ans=ans.toUpperCase();
+            
         }
         if(ans.equals("LEFT")||ans.equals("L"))path=1;
+        
+        System.out.println("You Walk a ways to stumble upon a goblin");
+        System.out.println("It charges at you without hesitation");
+        
+        //story telling end
+        goblin g1=new goblin();
         if (path==1){
             //set background to green/ forest background
+            StdDraw.setCanvasSize(800, 600);
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.65, 0.5, "goblin.png");
         }
         else{
             //set background to grey/ mountonous background
+            StdDraw.setCanvasSize(1000, 1000);
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "goblin.png");
         }
-        System.out.println("You Walk a ways to stumble upon a group of 3 goblins");
-        System.out.println("oddly they charge at you in a single file line");
-        //story telling end
-        goblin g1=new goblin();
         goblin g2=new goblin();
         goblin g3=new goblin();
 
@@ -93,7 +120,22 @@ class Game{
             g1.display();
         }
         System.out.println("goblin 1 died");
-        
+
+         System.out.println("You Walk a ways farther just to stumble upon another goblin");
+        System.out.println("It charges at you without much hesitation");
+
+        if (path==1){
+            //set background to green/ forest background
+            StdDraw.setCanvasSize(1000, 1000);
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.65, 0.5, "goblin.png");
+        }
+        else{
+            //set background to grey/ mountonous background
+            StdDraw.setCanvasSize(1000, 1000);
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "goblin.png");
+        }
         System.out.println("goblin 2 aproches");
         
             you.display();
