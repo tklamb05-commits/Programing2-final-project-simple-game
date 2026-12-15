@@ -254,8 +254,203 @@ class Game{
             g3.display();
         }
         System.out.println("goblin 3 died");
-        
-        System.out.println("You Have Claimed Victory!");
+        System.out.println("You have leveled up twice");
+        you.levelup(2);
+        if (path==1){
+            System.out.println("You have have made it through the forest and onto the mountains");
+            //set background to green/ forest background
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "slime.png");
+        }
+        else{
+            System.out.println("You have have made it over the mountains and into the forest");
+            //set background to grey/ mountonous background
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.62, 0.5, "slime.png");
+        }
+
+        Slime S1=new Slime();
+        Slime S2=new Slime();
+        Slime S3=new Slime();
+        System.out.println("You Walk a ways farther just to stumble upon a slime");
+        System.out.println("It charges at you with with no hesitation");
+        while (S1.hp>0){
+            System.out.println("What would you like to do");
+            System.out.println("1: Attack");
+            System.out.println("2: Heal");
+            System.out.println("3: focuse");
+            ans=s1.nextLine();
+            while(!ans.equals("1")&&!ans.equals("2")&&!ans.equals("3")){
+                System.out.println("Invalid input please enter 1,2,or 3");
+                ans=s1.nextLine();
+            }
+            if (ans.equals("1")){
+                S1.takeDammage(you.Attack());
+                System.out.print("slime's HP is now");
+                System.out.println(S1.hp);
+            }
+            if (ans.equals("2")){
+                you.Heal();
+                System.out.print("your HP is now");
+                System.out.println(you.HP);
+                if(you.poison_level>0){
+                    you.poison_level-=1;
+                }
+
+            }
+            if (ans.equals("3")){
+                you.damageBase+=1;
+                you.healBase+=1;
+                
+                System.out.println("you feal stronger");
+            }  
+            you.poisoned();
+            if(S1.hp>0){
+                int rng=(int)(Math.random()*2);
+                if(rng!=1){
+                    System.out.println("the slime poisons you");
+                    you.poison_level+=1;
+                }
+                if(rng==1){
+                    System.out.println("the slime attacks");
+                    you.takeDammage(S1.Attack());
+                    you.display();
+                    S1.display();
+                }
+            } 
+            if (you.HP<=0){
+                System.out.println("You have died!");
+                s1.close();
+                return;
+            }
+        }
+        System.out.println("You Walk a ways farther just to stumble upon another slime");
+        System.out.println("It charges at you with with no hesitation");
+        while (S2.hp>0){
+            System.out.println("What would you like to do");
+            System.out.println("1: Attack");
+            System.out.println("2: Heal");
+            System.out.println("3: focuse");
+            ans=s1.nextLine();
+            while(!ans.equals("1")&&!ans.equals("2")&&!ans.equals("3")){
+                System.out.println("Invalid input please enter 1,2,or 3");
+                ans=s1.nextLine();
+            }
+            if (ans.equals("1")){
+                S2.takeDammage(you.Attack());
+                System.out.print("slime's HP is now");
+                System.out.println(S2.hp);
+            }
+            if (ans.equals("2")){
+                you.Heal();
+                System.out.print("your HP is now");
+                System.out.println(you.HP);
+                if(you.poison_level>0){
+                    you.poison_level-=1;
+                }
+
+            }
+            if (ans.equals("3")){
+                you.damageBase+=1;
+                you.healBase+=1;
+                
+                System.out.println("you feal stronger");
+            }  
+            you.poisoned();
+            if(S2.hp>0){
+                int rng=(int)(Math.random()*2);
+                if(rng!=1){
+                    System.out.println("the slime poisons you");
+                    you.poison_level+=1;
+                }
+                if(rng==1){
+                    System.out.println("the slime attacks");
+                    you.takeDammage(S2.Attack());
+                    you.display();
+                    S2.display();
+                    }
+                }
+            } 
+            if (you.HP<=0){
+                System.out.println("You have died!");
+                s1.close();
+                return;
+            }   
+        System.out.println("You Walk a ways farther just to stumble upon yet another slime");
+        System.out.println("It charges at you with with no hesitation");
+        while (S3.hp>0){
+            System.out.println("What would you like to do");
+            System.out.println("1: Attack");
+            System.out.println("2: Heal");
+            System.out.println("3: focuse");
+            ans=s1.nextLine();
+            while(!ans.equals("1")&&!ans.equals("2")&&!ans.equals("3")){
+                System.out.println("Invalid input please enter 1,2,or 3");
+                ans=s1.nextLine();
+            }
+            if (ans.equals("1")){
+                S3.takeDammage(you.Attack());
+                System.out.print("slime's HP is now");
+                System.out.println(S3.hp);
+            }
+            if (ans.equals("2")){
+                you.Heal();
+                System.out.print("your HP is now");
+                System.out.println(you.HP);
+                if(you.poison_level>0){
+                    you.poison_level-=1;
+                }
+
+            }
+            if (ans.equals("3")){
+                you.damageBase+=1;
+                you.healBase+=1;
+                
+                System.out.println("you feal stronger");
+            }  
+            you.poisoned();
+            if(S3.hp>0){
+                int rng=(int)(Math.random()*2);
+                if(rng!=1){
+                    System.out.println("the slime poisons you");
+                    you.poison_level+=1;
+                }
+                if(rng==1){
+                    System.out.println("the slime attacks");
+                    you.takeDammage(S3.Attack());
+                    you.display();
+                    S3.display();
+                }
+            }
+            if (you.HP<=0){
+                System.out.println("You have died!");
+                s1.close();
+                return;
+            }
+            
+            you.display();
+            S3.display();
+        }
+        if (path==1){
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "slime.png");
+        }
+        else{
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.62, 0.5, "slime.png");
+        }
+
+        System.out.println("You Walk a ways farther just to stumble upon hopfuly a final slime");
+        System.out.println("It charges at you with with no hesitation");
+        if (path==1){
+            StdDraw.picture(0.5, 0.5, "Mountain Backdrop.png");
+            StdDraw.picture(0.6, 0.5, "slime.png");
+        }
+        else{
+            StdDraw.picture(0.5, 0.5, "woods backdrop.png");
+            StdDraw.picture(0.62, 0.5, "slime.png");
+        }
+        System.out.println("You Have Claimed Victory! and finished your quest by returning home.");
         s1.close();
         return;
 

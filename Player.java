@@ -1,6 +1,7 @@
 //import java.awt.Color;
 //import edu.textbook.StdDraw;
 public class Player {
+    int poison_level=0;
     int damageBase=10;
     int HP=100;
     int MaxHP=100;
@@ -42,6 +43,9 @@ public class Player {
         }
         return;
     }
+    void poisoned(){
+        takeDammage(poison_level*2+defense);
+    }
 
     void Heal(){
         HP+=healBase+heal_buff;
@@ -58,6 +62,14 @@ public class Player {
         System.out.println(name+", "+age);
         System.out.println("HP "+HP+"/"+MaxHP);
         System.out.println("Strength "+damageBase);
+    }
+    void levelup(int levels){
+        level+=levels;
+        MaxHP+=10*levels;
+        HP=MaxHP;
+        damageBase+=10*levels;
+        healBase+=5*levels;
+        defense+=1*levels;
     }
 
 }
